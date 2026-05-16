@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simulateur Salaire Net Brut 2026 — Calculez votre Salaire Net Gratuitement | CalcSalaire</title>
+  <meta name="description" content="Convertissez votre salaire brut en net en 30 secondes. Décomposition des charges, simulateur d'augmentation, coût employeur. 100% gratuit, sans inscription."/>
+  <meta name="keywords" content="salaire net brut, convertisseur salaire, calculer salaire net, charges sociales 2026, simulateur augmentation salaire, coût employeur"/>
+  <meta property="og:title" content="Simulateur Salaire Net Brut 2026 — CalcSalaire"/>
+  <meta property="og:description" content="Convertissez votre salaire brut en net instantanément. Décomposition des charges et simulateur d'augmentation."/>
+  <meta property="og:type" content="website"/>
+  <link rel="canonical" href="https://calcsalaire.fr/"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CalcSalaire — Simulateur Salaire Net Brut",
+    "description": "Convertissez votre salaire brut en net et calculez vos charges sociales gratuitement.",
+    "url": "https://calcsalaire.fr",
+    "applicationCategory": "FinanceApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "featureList": ["Conversion brut/net", "Décomposition des charges", "Simulateur d'augmentation", "Coût employeur"]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0f0e0c; --cream: #f5f0e8; --gold: #c9a84c; --gold-light: #e8d5a0;
+      --rust: #b5451b; --sage: #4a6741; --paper: #faf7f2; --border: #d4c9b5;
+      --shadow: rgba(15,14,12,0.12); --blue: #1a4a7a; --blue-light: #e8f0f8;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: radial-gradient(ellipse at 20% 20%, rgba(26,74,122,0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+    header {
+      position: relative; z-index: 10; padding: 1.2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); background: rgba(245,240,232,0.9); backdrop-filter: blur(10px);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; }
+    .logo span { color: var(--gold); }
+    .badge { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-light); padding: 0.3rem 0.8rem; border-radius: 100px; }
+    .nav-tabs { position: relative; z-index: 9; display: flex; border-bottom: 2px solid var(--border); background: rgba(245,240,232,0.8); padding: 0 3rem; }
+    .nav-tab { padding: 0.9rem 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; border: none; cursor: pointer; color: #8a7f72; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+    .nav-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .nav-tab:hover:not(.active) { color: var(--ink); }
+    .hero { position: relative; z-index: 5; text-align: center; padding: 3rem 2rem 1.5rem; animation: fadeUp 0.8s ease both; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.1; margin-bottom: 0.8rem; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p { font-size: 0.95rem; color: #6b6456; font-weight: 300; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .container { position: relative; z-index: 5; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .container.full { grid-template-columns: 1fr; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } header, .nav-tabs { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    .card { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 2rem; box-shadow: 0 4px 24px var(--shadow), 0 1px 4px var(--shadow); animation: fadeUp 0.8s ease both; }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card-title .dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; display: inline-block; }
+    .card-subtitle { font-size: 0.78rem; color: #8a7f72; margin-bottom: 1.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .tabs { display: flex; margin-bottom: 2rem; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+    .tab { flex: 1; padding: 0.65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; background: transparent; border: none; cursor: pointer; color: #8a7f72; transition: all 0.2s; text-transform: uppercase; }
+    .tab.active { background: var(--ink); color: var(--cream); }
+    .tab:hover:not(.active) { background: var(--border); }
+    .field { margin-bottom: 1.4rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6456; margin-bottom: 0.5rem; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input[type="number"], select { width: 100%; background: white; border: 1px solid var(--border); border-radius: 2px; padding: 0.7rem 3rem 0.7rem 1rem; font-size: 1rem; font-weight: 400; color: var(--ink); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; -moz-appearance: textfield; }
+    select { padding-right: 1rem; cursor: pointer; }
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    input[type="number"]:focus, select:focus { border-color: var(--gold); }
+    input[type="range"] { width: 100%; -webkit-appearance: none; height: 3px; background: var(--border); border-radius: 10px; margin-top: 0.5rem; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: var(--ink); border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 0 0 1px var(--ink); cursor: pointer; }
+    .unit { position: absolute; right: 0.8rem; font-size: 0.85rem; color: #8a7f72; font-weight: 500; pointer-events: none; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: #a09485; margin-top: 0.3rem; }
+    .btn-row { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+    .compute-btn { flex: 1; padding: 1rem; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; background: var(--ink); color: var(--cream); }
+    .compute-btn::after { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-101%); transition: transform 0.3s ease; }
+    .compute-btn:hover::after { transform: translateX(0); }
+    .compute-btn span { position: relative; z-index: 1; }
+    .direction-toggle { display: flex; margin-bottom: 1.8rem; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+    .dir-btn { flex: 1; padding: 0.7rem 1rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; background: transparent; border: none; cursor: pointer; color: #8a7f72; transition: all 0.2s; text-align: center; }
+    .dir-btn.active { background: var(--blue); color: white; }
+    .result-hero { background: var(--ink); color: var(--cream); border-radius: 2px; padding: 1.8rem; margin-bottom: 1.5rem; text-align: center; position: relative; overflow: hidden; }
+    .result-hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.3); }
+    .result-hero::after { content: ''; position: absolute; bottom: -60px; left: -20px; width: 160px; height: 160px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.15); }
+    .result-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.4rem; }
+    .result-main { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 0.2rem; }
+    .result-sub { font-size: 0.82rem; color: rgba(245,240,232,0.6); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-box { background: white; border: 1px solid var(--border); border-radius: 2px; padding: 1rem; }
+    .stat-box .s-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7f72; margin-bottom: 0.3rem; }
+    .stat-box .s-val { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+    .stat-box.danger .s-val { color: var(--rust); }
+    .stat-box.good .s-val { color: var(--sage); }
+    .chart-section { margin-bottom: 1.5rem; }
+    .chart-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6456; margin-bottom: 0.8rem; font-weight: 500; }
+    .charge-row { margin-bottom: 0.7rem; }
+    .charge-header { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.3rem; }
+    .charge-name { color: var(--ink); }
+    .charge-val { color: #6b6456; font-weight: 500; }
+    .bar-track { height: 8px; background: var(--border); border-radius: 10px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 10px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+    .ad-placeholder { background: white; border: 1px dashed var(--border); border-radius: 2px; padding: 1.5rem; text-align: center; color: #a09485; font-size: 0.75rem; letter-spacing: 0.05em; margin-top: 1.5rem; }
+    .ad-placeholder strong { display: block; margin-bottom: 0.3rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .placeholder-state { text-align: center; padding: 3rem 1rem; color: #a09485; }
+    .placeholder-state .icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4; }
+    .placeholder-state p { font-size: 0.9rem; line-height: 1.6; }
+    .augmentation-section { background: rgba(201,168,76,0.06); border: 1px solid var(--gold-light); border-radius: 2px; padding: 1.2rem; margin-bottom: 1.2rem; }
+    .aug-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+    .aug-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .aug-box { text-align: center; }
+    .aug-label { font-size: 0.7rem; color: #8a7f72; margin-bottom: 0.2rem; }
+    .aug-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+    .aug-val.positive { color: var(--sage); }
+
+    /* SEO */
+    .seo-section { position: relative; z-index: 5; max-width: 860px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+    .seo-intro { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 2px 12px var(--shadow); animation: fadeUp 0.8s ease 0.2s both; }
+    .seo-intro p { font-size: 1rem; line-height: 1.85; color: #3d3830; margin-bottom: 1rem; }
+    .seo-intro p:last-child { margin-bottom: 0; }
+    .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; animation: fadeUp 0.8s ease 0.3s both; }
+    @media (max-width: 640px) { .seo-grid { grid-template-columns: 1fr; } }
+    .seo-box { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 1.8rem; box-shadow: 0 2px 12px var(--shadow); }
+    .seo-box h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+    .seo-box ul { list-style: none; padding: 0; }
+    .seo-box ul li { padding: 0.5rem 0; border-bottom: 1px solid rgba(212,201,181,0.3); font-size: 0.9rem; line-height: 1.5; color: #3d3830; display: flex; gap: 0.6rem; align-items: flex-start; }
+    .seo-box ul li:last-child { border-bottom: none; }
+    .seo-box ul li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+    .seo-article { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 2px 12px var(--shadow); animation: fadeUp 0.8s ease 0.4s both; }
+    .seo-article h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.8rem; margin-top: 2rem; color: var(--ink); }
+    .seo-article h2:first-child { margin-top: 0; }
+    .seo-article h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; margin-top: 1.5rem; color: var(--ink); }
+    .seo-article p { font-size: 0.95rem; line-height: 1.85; color: #3d3830; margin-bottom: 1rem; }
+    .seo-article .highlight-box { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); padding: 1rem 1.2rem; margin: 1.2rem 0; border-radius: 0 2px 2px 0; }
+    .seo-article .highlight-box p { margin-bottom: 0; font-size: 0.9rem; color: #5a5040; }
+    .charges-table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.88rem; }
+    .charges-table th { background: var(--ink); color: var(--cream); padding: 0.7rem 1rem; text-align: left; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .charges-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); color: #3d3830; }
+    .charges-table tr:nth-child(even) td { background: rgba(212,201,181,0.15); }
+    .faq-section { margin-bottom: 2rem; animation: fadeUp 0.8s ease 0.5s both; }
+    .faq-section h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .faq-item { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; margin-bottom: 0.8rem; overflow: hidden; box-shadow: 0 1px 6px var(--shadow); }
+    .faq-q { width: 100%; background: none; border: none; padding: 1.2rem 1.5rem; text-align: left; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--gold); flex-shrink: 0; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.9rem; line-height: 1.75; color: #3d3830; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .faq-item.open .faq-a { display: block; }
+    .trust-bar { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; padding: 1.5rem; background: var(--paper); border: 1px solid var(--border); border-radius: 2px; margin-bottom: 2rem; box-shadow: 0 2px 12px var(--shadow); animation: fadeUp 0.8s ease 0.15s both; }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: #6b6456; font-weight: 500; }
+    footer { position: relative; z-index: 5; background: var(--ink); color: rgba(245,240,232,0.7); padding: 2rem 3rem; text-align: center; font-size: 0.8rem; line-height: 1.8; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer strong { color: var(--cream); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .results-appear { animation: fadeUp 0.5s ease both; }
+    .hidden { display: none; }
+    @media print {
+      body::before { display: none; }
+      .nav-tabs, .ad-placeholder, .btn-row, .seo-section, footer { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .container { display: block; }
+      .page { display: block !important; }
+    }
+  </style>
+
+  <!-- Remplacer par votre code AdSense réel -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+
+<header>
+  <div class="logo">Calc<span>Salaire</span></div>
+  <div class="badge">Simulateur gratuit</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showPage('convertisseur', this)">💶 Convertisseur</button>
+  <button class="nav-tab" onclick="showPage('augmentation', this)">📈 Simulateur d'augmentation</button>
+  <button class="nav-tab" onclick="showPage('employeur', this)">🏢 Coût employeur</button>
+</nav>
+
+<!-- ===== PAGE CONVERTISSEUR ===== -->
+<div id="page-convertisseur" class="page active">
+  <div class="hero">
+    <h1>Convertisseur<br><em>salaire brut / net</em> 2026</h1>
+    <p>Calculez instantanément votre salaire net à partir du brut, ou l'inverse. Décomposition complète des charges sociales.</p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Paramètres</div>
+      <div class="card-subtitle">Renseignez votre situation</div>
+
+      <div class="direction-toggle">
+        <button class="dir-btn active" id="btnBrutNet" onclick="setDirection('brutnet')">Brut → Net</button>
+        <button class="dir-btn" id="btnNetBrut" onclick="setDirection('netbrut')">Net → Brut</button>
+      </div>
+
+      <div class="field">
+        <label id="labelSalaire">Salaire brut mensuel</label>
+        <div class="input-wrap">
+          <input type="number" id="salaire" value="3000" min="100" max="100000" step="50" oninput="syncRange('salaire','rSalaire')"/>
+          <span class="unit">€</span>
+        </div>
+        <input type="range" id="rSalaire" min="1000" max="20000" step="50" value="3000" oninput="syncInput('rSalaire','salaire')"/>
+        <div class="range-labels"><span>1 000 €</span><span>20 000 €</span></div>
+      </div>
+
+      <div class="field">
+        <label>Statut</label>
+        <div class="input-wrap" style="padding-right:0">
+          <select id="statut" style="padding-right:1rem">
+            <option value="prive_non_cadre">Salarié privé — Non cadre</option>
+            <option value="prive_cadre">Salarié privé — Cadre</option>
+            <option value="fonctionnaire">Fonctionnaire</option>
+            <option value="apprenti">Apprenti</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Parts fiscales (foyer)</label>
+        <div class="input-wrap">
+          <input type="number" id="parts" value="1" min="1" max="5" step="0.5"/>
+          <span class="unit">parts</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mutuelle / prévoyance mensuelle</label>
+        <div class="input-wrap">
+          <input type="number" id="mutuelle" value="50" min="0" max="500" step="5"/>
+          <span class="unit">€</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="compute-btn" onclick="calculate()"><span>Calculer →</span></button>
+      </div>
+
+      <div class="ad-placeholder"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+    </div>
+
+    <div class="card">
+      <div id="placeholderState" class="placeholder-state">
+        <div class="icon">💶</div>
+        <p>Renseignez vos paramètres et cliquez sur <strong>Calculer</strong> pour voir votre simulation.</p>
+      </div>
+      <div id="resultsContent" class="hidden">
+
+        <div class="result-hero results-appear">
+          <div class="result-label" id="resultLabel">Salaire net mensuel</div>
+          <div class="result-main" id="rNet">—</div>
+          <div class="result-sub" id="resultSub">soit — € / an</div>
+        </div>
+
+        <div class="stats-grid results-appear">
+          <div class="stat-box"><div class="s-label">Salaire brut</div><div class="s-val" id="rBrut">—</div></div>
+          <div class="stat-box danger"><div class="s-label">Total charges</div><div class="s-val" id="rCharges">—</div></div>
+          <div class="stat-box"><div class="s-label">Net annuel</div><div class="s-val" id="rAnnuel">—</div></div>
+          <div class="stat-box good"><div class="s-label">Taux de prélèvement</div><div class="s-val" id="rTaux">—</div></div>
+        </div>
+
+        <div class="chart-section results-appear">
+          <div class="chart-title">Décomposition des charges salariales</div>
+          <div id="chargesDetail"></div>
+        </div>
+
+        <div class="ad-placeholder" style="margin-top:1.2rem;"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="seo-section">
+    <div class="trust-bar">
+      <div class="trust-item"><span>✅</span> 100% gratuit, sans inscription</div>
+      <div class="trust-item"><span>🔒</span> Aucune donnée collectée</div>
+      <div class="trust-item"><span>⚡</span> Calcul instantané</div>
+      <div class="trust-item"><span>📊</span> Taux 2026 à jour</div>
+      <div class="trust-item"><span>🏢</span> Cadre et non-cadre</div>
+    </div>
+
+    <div class="seo-intro">
+      <p>Notre <strong>simulateur de salaire net brut</strong> vous permet de convertir instantanément un salaire brut en net, ou inversement, en tenant compte des taux de cotisations sociales 2026 en vigueur en France. Que vous soyez salarié du privé (cadre ou non-cadre), fonctionnaire ou apprenti, l'outil s'adapte à votre situation.</p>
+      <p>En France, la conversion brut/net dépend de nombreuses cotisations sociales : assurance maladie, retraite de base et complémentaire, assurance chômage, CSG, CRDS… Notre simulateur détaille chaque ligne pour vous donner une vision complète de la composition de votre salaire.</p>
+    </div>
+
+    <div class="seo-grid">
+      <div class="seo-box">
+        <h2>🧮 Comment utiliser ce simulateur</h2>
+        <ul>
+          <li>Choisissez la direction : <strong>brut vers net</strong> ou net vers brut</li>
+          <li>Entrez votre <strong>salaire mensuel</strong> brut ou net selon le sens choisi</li>
+          <li>Sélectionnez votre <strong>statut</strong> (cadre, non-cadre, fonctionnaire…)</li>
+          <li>Indiquez vos <strong>parts fiscales</strong> pour estimer l'impôt à la source</li>
+          <li>Consultez la <strong>décomposition des charges</strong> ligne par ligne</li>
+          <li>Utilisez le <strong>simulateur d'augmentation</strong> pour négocier votre prochain entretien</li>
+        </ul>
+      </div>
+      <div class="seo-box">
+        <h2>💡 Le saviez-vous ?</h2>
+        <ul>
+          <li>En France, le salaire net représente en moyenne <strong>77 à 78%</strong> du brut pour un non-cadre</li>
+          <li>Les cadres ont un taux de prélèvement légèrement plus élevé en raison de la <strong>retraite complémentaire AGIRC-ARRCO</strong></li>
+          <li>Le <strong>prélèvement à la source</strong> (PAS) est prélevé directement sur votre fiche de paie depuis 2019</li>
+          <li>Une augmentation de 100 € brut correspond à environ <strong>77 € net</strong> pour un non-cadre</li>
+          <li>La <strong>mutuelle d'entreprise</strong> (au moins 50% prise en charge par l'employeur) est obligatoire depuis 2016</li>
+          <li>Les apprentis bénéficient d'une <strong>exonération partielle</strong> de charges jusqu'à 79% du SMIC</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="seo-article">
+      <h2>Comprendre la fiche de paie en 2026</h2>
+      <p>La fiche de paie française est l'une des plus complexes d'Europe. Elle détaille l'ensemble des cotisations sociales prélevées à la fois sur le salarié et sur l'employeur. Comprendre ces mécanismes vous permet de mieux négocier votre salaire et d'anticiper votre revenu réel.</p>
+
+      <h3>Les principales cotisations salariales</h3>
+      <p>Les cotisations sociales salariales sont prélevées directement sur le salaire brut avant de vous verser le net. Elles financent la protection sociale française : retraite, santé, chômage, et prévoyance.</p>
+
+      <table class="charges-table">
+        <thead><tr><th>Cotisation</th><th>Assiette</th><th>Taux salarié</th><th>Ce que ça finance</th></tr></thead>
+        <tbody>
+          <tr><td>Assurance maladie</td><td>Salaire brut</td><td>0,00 %</td><td>Remboursements santé</td></tr>
+          <tr><td>CSG déductible</td><td>98,25% du brut</td><td>6,80 %</td><td>Protection sociale générale</td></tr>
+          <tr><td>CSG non déductible + CRDS</td><td>98,25% du brut</td><td>2,90 %</td><td>Dette sociale + solidarité</td></tr>
+          <tr><td>Retraite de base</td><td>Tranche 1 (≤ 3 864 €)</td><td>6,90 %</td><td>Pension de retraite</td></tr>
+          <tr><td>Retraite complémentaire AGIRC-ARRCO T1</td><td>Tranche 1</td><td>3,15 %</td><td>Retraite complémentaire</td></tr>
+          <tr><td>Assurance chômage</td><td>Tranches 1+2</td><td>0,00 %</td><td>Allocations chômage</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>Note :</strong> Depuis 2018, les cotisations chômage et maladie salariales ont été supprimées en contrepartie d'une hausse de la CSG. Le taux global de cotisations salariales tourne autour de 22-23% pour un non-cadre, et 25-26% pour un cadre.</p>
+      </div>
+
+      <h3>Cadre vs non-cadre : quelle différence ?</h3>
+      <p>Le statut cadre implique des cotisations supplémentaires, principalement sur la retraite complémentaire AGIRC-ARRCO, avec un taux de cotisation sur la tranche 2 (entre 3 864 € et 23 184 €/mois brut) et une cotisation CEG (Contribution d'Équilibre Général) spécifique. En contrepartie, les cadres bénéficient d'une meilleure retraite complémentaire et d'une prévoyance obligatoire couvrant le risque décès.</p>
+
+      <h3>Le prélèvement à la source (PAS)</h3>
+      <p>Depuis janvier 2019, l'impôt sur le revenu est prélevé directement sur votre salaire par votre employeur, sur la base d'un taux personnalisé transmis par l'administration fiscale. Ce taux dépend de l'ensemble des revenus du foyer fiscal et du nombre de parts. Il est recalculé chaque année en septembre après la déclaration de revenus du printemps. Notre simulateur intègre une estimation du PAS basée sur votre salaire et vos parts fiscales.</p>
+    </div>
+
+    <div class="faq-section">
+      <h2>Questions fréquentes</h2>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Quelle est la différence entre salaire brut et salaire net ?</button>
+        <div class="faq-a">Le salaire brut est le montant total convenu dans votre contrat de travail, avant tout prélèvement. Le salaire net est ce que vous recevez réellement sur votre compte bancaire, après déduction des cotisations sociales salariales (retraite, CSG/CRDS, prévoyance…) et du prélèvement à la source de l'impôt. En France, le net représente généralement entre 75% et 80% du brut selon votre statut.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Comment calculer le salaire net à partir du brut ?</button>
+        <div class="faq-a">Pour un salarié non-cadre du secteur privé, une règle approximative est de multiplier le brut par 0,77 pour obtenir le net hors impôt. Avec le prélèvement à la source, le taux varie selon votre situation familiale et fiscale. Notre simulateur effectue ce calcul précisément en appliquant tous les taux de cotisations 2026 en vigueur.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Quel est le SMIC net en 2026 ?</button>
+        <div class="faq-a">Le SMIC brut mensuel est de 1 801,80 € en 2026 (base 35h). Après déduction des cotisations salariales, le SMIC net est d'environ 1 426 € net par mois, hors prélèvement à la source. Ce montant peut varier légèrement selon les avantages en nature, la mutuelle d'entreprise et la situation fiscale du salarié.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Une augmentation de 100 € brut, c'est combien net ?</button>
+        <div class="faq-a">Pour un salarié non-cadre, une augmentation de 100 € brut correspond à environ 77 € net avant impôt. Après prélèvement à la source (variable selon votre taux), le gain net réel est souvent compris entre 60 et 72 € selon votre tranche marginale d'imposition. Notre simulateur d'augmentation vous permet de calculer précisément ce gain selon votre situation.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Quelle est la différence entre salaire net et salaire net imposable ?</button>
+        <div class="faq-a">Le salaire net imposable est légèrement supérieur au salaire net versé : il inclut la part non déductible de la CSG (2,40%) et la CRDS (0,50%), ainsi que certaines indemnités. C'est ce montant qui figure sur votre déclaration de revenus. Le salaire net versé (sur votre compte) est déjà amputé du prélèvement à la source calculé sur le net imposable.</div>
+      </div>
+    </div>
+
+    <div class="ad-placeholder" style="padding: 2rem;">
+      <strong>Publicité</strong>
+      Espace Google AdSense 728×90 — Annonces emploi / RH (CPM élevé)
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE AUGMENTATION ===== -->
+<div id="page-augmentation" class="page">
+  <div class="hero">
+    <h1>Simulateur<br><em>d'augmentation</em> de salaire</h1>
+    <p>Calculez l'impact exact d'une augmentation sur votre salaire net. Préparez votre prochain entretien avec des chiffres précis.</p>
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Votre situation actuelle</div>
+      <div class="card-subtitle">Comparez avant / après augmentation</div>
+
+      <div class="field">
+        <label>Salaire brut actuel</label>
+        <div class="input-wrap">
+          <input type="number" id="augBrutActuel" value="2500" min="500" max="50000" step="50" oninput="syncRange('augBrutActuel','rAugBrut')"/>
+          <span class="unit">€</span>
+        </div>
+        <input type="range" id="rAugBrut" min="1000" max="15000" step="50" value="2500" oninput="syncInput('rAugBrut','augBrutActuel')"/>
+        <div class="range-labels"><span>1 000 €</span><span>15 000 €</span></div>
+      </div>
+
+      <div class="field">
+        <label>Type d'augmentation</label>
+        <div class="input-wrap" style="padding-right:0">
+          <select id="augType" onchange="toggleAugType()" style="padding-right:1rem">
+            <option value="montant">Montant brut (€)</option>
+            <option value="pourcentage">Pourcentage (%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="augLabel">Montant de l'augmentation brute</label>
+        <div class="input-wrap">
+          <input type="number" id="augValeur" value="200" min="0" max="10000" step="50"/>
+          <span class="unit" id="augUnit">€</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Statut</label>
+        <div class="input-wrap" style="padding-right:0">
+          <select id="augStatut" style="padding-right:1rem">
+            <option value="prive_non_cadre">Non cadre</option>
+            <option value="prive_cadre">Cadre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="compute-btn" onclick="calculateAug()"><span>Simuler →</span></button>
+      </div>
+      <div class="ad-placeholder"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+    </div>
+
+    <div class="card">
+      <div id="augPlaceholder" class="placeholder-state">
+        <div class="icon">📈</div>
+        <p>Entrez votre salaire actuel et le montant de l'augmentation souhaitée pour voir l'impact réel sur votre net.</p>
+      </div>
+      <div id="augResults" class="hidden">
+        <div class="stats-grid results-appear" style="margin-bottom:1.2rem;">
+          <div class="stat-box"><div class="s-label">Brut actuel</div><div class="s-val" id="augActBrut">—</div></div>
+          <div class="stat-box good"><div class="s-label">Nouveau brut</div><div class="s-val" id="augNouBrut">—</div></div>
+          <div class="stat-box"><div class="s-label">Net actuel</div><div class="s-val" id="augActNet">—</div></div>
+          <div class="stat-box good"><div class="s-label">Nouveau net</div><div class="s-val" id="augNouNet">—</div></div>
+        </div>
+
+        <div class="augmentation-section results-appear">
+          <div class="aug-title">Gain de l'augmentation</div>
+          <div class="aug-grid">
+            <div class="aug-box">
+              <div class="aug-label">Gain net mensuel</div>
+              <div class="aug-val positive" id="augGainMens">—</div>
+            </div>
+            <div class="aug-box">
+              <div class="aug-label">Gain net annuel</div>
+              <div class="aug-val positive" id="augGainAnn">—</div>
+            </div>
+            <div class="aug-box">
+              <div class="aug-label">Part nette de l'augmentation</div>
+              <div class="aug-val" id="augRatio">—</div>
+            </div>
+            <div class="aug-box">
+              <div class="aug-label">Coût employeur supplémentaire</div>
+              <div class="aug-val" id="augCoutEmp">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-section results-appear">
+          <div class="chart-title">Comparaison visuelle brut / net</div>
+          <div id="augBars"></div>
+        </div>
+
+        <div class="ad-placeholder"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE COÛT EMPLOYEUR ===== -->
+<div id="page-employeur" class="page">
+  <div class="hero">
+    <h1>Coût<br><em>employeur</em> réel</h1>
+    <p>Découvrez ce que vous coûtez vraiment à votre entreprise au-delà de votre salaire brut.</p>
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Paramètres</div>
+      <div class="card-subtitle">Calculez le coût total employeur</div>
+
+      <div class="field">
+        <label>Salaire brut mensuel</label>
+        <div class="input-wrap">
+          <input type="number" id="empBrut" value="3000" min="500" max="50000" step="50" oninput="syncRange('empBrut','rEmpBrut')"/>
+          <span class="unit">€</span>
+        </div>
+        <input type="range" id="rEmpBrut" min="1000" max="15000" step="50" value="3000" oninput="syncInput('rEmpBrut','empBrut')"/>
+        <div class="range-labels"><span>1 000 €</span><span>15 000 €</span></div>
+      </div>
+
+      <div class="field">
+        <label>Statut</label>
+        <div class="input-wrap" style="padding-right:0">
+          <select id="empStatut" style="padding-right:1rem">
+            <option value="prive_non_cadre">Non cadre</option>
+            <option value="prive_cadre">Cadre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tickets restaurant / mois</label>
+        <div class="input-wrap">
+          <input type="number" id="empTickets" value="80" min="0" max="300" step="10"/>
+          <span class="unit">€</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mutuelle part patronale / mois</label>
+        <div class="input-wrap">
+          <input type="number" id="empMutuelle" value="50" min="0" max="200" step="5"/>
+          <span class="unit">€</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="compute-btn" onclick="calculateEmployeur()"><span>Calculer →</span></button>
+      </div>
+      <div class="ad-placeholder"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+    </div>
+
+    <div class="card">
+      <div id="empPlaceholder" class="placeholder-state">
+        <div class="icon">🏢</div>
+        <p>Calculez le coût total que représente un salarié pour son employeur, charges patronales incluses.</p>
+      </div>
+      <div id="empResults" class="hidden">
+        <div class="result-hero results-appear">
+          <div class="result-label">Coût employeur total mensuel</div>
+          <div class="result-main" id="empCoutTotal">—</div>
+          <div class="result-sub" id="empCoutAnnuel">soit — € / an</div>
+        </div>
+
+        <div class="stats-grid results-appear">
+          <div class="stat-box"><div class="s-label">Salaire brut</div><div class="s-val" id="empBrutAff">—</div></div>
+          <div class="stat-box danger"><div class="s-label">Charges patronales</div><div class="s-val" id="empChargesAff">—</div></div>
+          <div class="stat-box"><div class="s-label">Salaire net salarié</div><div class="s-val" id="empNetAff">—</div></div>
+          <div class="stat-box good"><div class="s-label">Ratio net / coût total</div><div class="s-val" id="empRatioAff">—</div></div>
+        </div>
+
+        <div class="chart-section results-appear">
+          <div class="chart-title">Décomposition du coût total</div>
+          <div id="empBarsDetail"></div>
+        </div>
+
+        <div class="ad-placeholder"><strong>Publicité</strong>Espace Google AdSense 300×250</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>CalcSalaire</strong> — Simulateur de salaire net brut gratuit<br>
+  Les simulations fournies sont indicatives et basées sur les taux de cotisations 2026. Consultez un expert-comptable ou les services de l'URSSAF pour des situations spécifiques.<br>
+  <span style="margin-top:0.5rem;display:inline-block;">
+    <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a> · <a href="#">Contact</a>
+  </span>
+</footer>
+
+<script>
+  const fmt = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+  const fmtDec = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+  const fmtPct = n => n.toFixed(1).replace('.',',') + ' %';
+
+  function syncRange(i,r){const v=parseFloat(document.getElementById(i).value);if(!isNaN(v))document.getElementById(r).value=v;}
+  function syncInput(r,i){document.getElementById(i).value=document.getElementById(r).value;}
+  function showPage(id,btn){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  let direction = 'brutnet';
+  function setDirection(dir){
+    direction = dir;
+    document.getElementById('btnBrutNet').classList.toggle('active', dir==='brutnet');
+    document.getElementById('btnNetBrut').classList.toggle('active', dir==='netbrut');
+    document.getElementById('labelSalaire').textContent = dir==='brutnet' ? 'Salaire brut mensuel' : 'Salaire net mensuel';
+  }
+
+  // Taux cotisations salariales 2026
+  const TAUX = {
+    prive_non_cadre: {
+      maladie: 0,
+      csgDeduct: 0.068,
+      csgNonDeduct: 0.024,
+      crds: 0.005,
+      retraiteBase: 0.069,
+      retraiteCompl: 0.0315,
+      chomage: 0,
+      label: 'Salarié non cadre'
+    },
+    prive_cadre: {
+      maladie: 0,
+      csgDeduct: 0.068,
+      csgNonDeduct: 0.024,
+      crds: 0.005,
+      retraiteBase: 0.069,
+      retraiteCompl: 0.0315,
+      retraiteComplT2: 0.0864,
+      ceg: 0.0086,
+      chomage: 0,
+      label: 'Cadre'
+    },
+    fonctionnaire: {
+      maladie: 0,
+      csgDeduct: 0.068,
+      csgNonDeduct: 0.024,
+      crds: 0.005,
+      retraiteBase: 0.1156,
+      retraiteCompl: 0,
+      chomage: 0,
+      label: 'Fonctionnaire'
+    },
+    apprenti: {
+      maladie: 0,
+      csgDeduct: 0,
+      csgNonDeduct: 0,
+      crds: 0,
+      retraiteBase: 0,
+      retraiteCompl: 0,
+      chomage: 0,
+      label: 'Apprenti'
+    }
+  };
+
+  // Taux patronaux
+  const TAUX_PATRONAL = {
+    prive_non_cadre: 0.42,
+    prive_cadre: 0.46
+  };
+
+  const PLAFOND_SS = 3864; // Plafond mensuel Sécurité Sociale 2026
+
+  function calcNet(brut, statut) {
+    const t = TAUX[statut];
+    const assietteCsg = brut * 0.9825;
+    let cotisations = 0;
+    cotisations += assietteCsg * (t.csgDeduct + t.csgNonDeduct + t.crds);
+    const tranche1 = Math.min(brut, PLAFOND_SS);
+    cotisations += tranche1 * t.retraiteBase;
+    cotisations += tranche1 * t.retraiteCompl;
+    if(statut === 'prive_cadre') {
+      const tranche2 = Math.max(0, Math.min(brut, PLAFOND_SS * 8) - PLAFOND_SS);
+      cotisations += tranche2 * (t.retraiteComplT2 || 0);
+      cotisations += brut * (t.ceg || 0);
+    }
+    return brut - cotisations;
+  }
+
+  function calcBrutFromNet(net, statut) {
+    // Inversion numérique par dichotomie
+    let lo = net, hi = net * 1.4;
+    for(let i=0;i<50;i++){
+      const mid = (lo+hi)/2;
+      if(calcNet(mid,statut) < net) lo = mid; else hi = mid;
+    }
+    return (lo+hi)/2;
+  }
+
+  function getChargesDetail(brut, statut) {
+    const t = TAUX[statut];
+    const assietteCsg = brut * 0.9825;
+    const tranche1 = Math.min(brut, PLAFOND_SS);
+    const items = [
+      { name: 'CSG déductible (6,80%)', val: assietteCsg * t.csgDeduct, color: '#b5451b' },
+      { name: 'CSG non déductible + CRDS (2,90%)', val: assietteCsg * (t.csgNonDeduct + t.crds), color: '#c9a84c' },
+      { name: 'Retraite de base (6,90%)', val: tranche1 * t.retraiteBase, color: '#1a4a7a' },
+      { name: 'Retraite complémentaire AGIRC-ARRCO', val: tranche1 * t.retraiteCompl + (statut==='prive_cadre' ? Math.max(0,Math.min(brut,PLAFOND_SS*8)-PLAFOND_SS)*(t.retraiteComplT2||0) : 0), color: '#4a6741' },
+    ];
+    if(statut==='prive_cadre') items.push({ name: 'CEG cadre (0,86%)', val: brut * (t.ceg||0), color: '#7a4a96' });
+    return items.filter(i=>i.val>0);
+  }
+
+  function estimerPAS(netImposable, parts) {
+    // Estimation simplifiée du prélèvement à la source
+    const annuel = netImposable * 12;
+    const quotient = annuel / parts;
+    let impot = 0;
+    if(quotient > 82341) impot = (quotient - 82341) * 0.45 + (82341 - 28797) * 0.41 + (28797 - 11294) * 0.30 + (11294 - 10778) * 0.11;
+    else if(quotient > 28797) impot = (quotient - 28797) * 0.41 + (28797 - 11294) * 0.30 + (11294 - 10778) * 0.11;
+    else if(quotient > 11294) impot = (quotient - 11294) * 0.30 + (11294 - 10778) * 0.11;
+    else if(quotient > 10778) impot = (quotient - 10778) * 0.11;
+    return Math.max(0, impot * parts / 12);
+  }
+
+  function calculate() {
+    const statut = document.getElementById('statut').value;
+    const parts = parseFloat(document.getElementById('parts').value) || 1;
+    const mutuelle = parseFloat(document.getElementById('mutuelle').value) || 0;
+    let brut, net;
+
+    if(direction === 'brutnet') {
+      brut = parseFloat(document.getElementById('salaire').value) || 0;
+      net = calcNet(brut, statut);
+    } else {
+      const netSaisi = parseFloat(document.getElementById('salaire').value) || 0;
+      brut = calcBrutFromNet(netSaisi, statut);
+      net = netSaisi;
+    }
+    if(brut <= 0) { alert('Valeur invalide.'); return; }
+
+    const netImposable = net + brut * 0.9825 * (TAUX[statut].csgNonDeduct + TAUX[statut].crds);
+    const pas = estimerPAS(netImposable, parts);
+    const netApresImpot = net - pas - mutuelle;
+    const totalCharges = brut - net;
+    const taux = (totalCharges / brut * 100);
+
+    document.getElementById('resultLabel').textContent = direction==='brutnet' ? 'Salaire net mensuel' : 'Salaire brut calculé';
+    document.getElementById('rNet').textContent = direction==='brutnet' ? fmt(netApresImpot) : fmt(brut);
+    document.getElementById('resultSub').textContent = `soit ${fmt((direction==='brutnet' ? netApresImpot : brut) * 12)} / an`;
+    document.getElementById('rBrut').textContent = fmt(brut);
+    document.getElementById('rCharges').textContent = fmt(totalCharges + pas + mutuelle);
+    document.getElementById('rAnnuel').textContent = fmt(netApresImpot * 12);
+    document.getElementById('rTaux').textContent = fmtPct((totalCharges + pas + mutuelle) / brut * 100);
+
+    const charges = getChargesDetail(brut, statut);
+    charges.push({ name: `Prélèvement à la source (estimé, ${parts} part${parts>1?'s':''})`, val: pas, color: '#888' });
+    if(mutuelle > 0) charges.push({ name: 'Mutuelle / prévoyance salarié', val: mutuelle, color: '#a09485' });
+
+    const maxVal = Math.max(...charges.map(c=>c.val));
+    let html = '';
+    charges.forEach(c => {
+      const pct = (c.val / brut * 100).toFixed(1);
+      const w = (c.val / maxVal * 100).toFixed(1);
+      html += `<div class="charge-row">
+        <div class="charge-header"><span class="charge-name">${c.name}</span><span class="charge-val">${fmt(c.val)} (${pct}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%;background:${c.color}" data-w="${w}%"></div></div>
+      </div>`;
+    });
+    document.getElementById('chargesDetail').innerHTML = html;
+
+    document.getElementById('placeholderState').classList.add('hidden');
+    document.getElementById('resultsContent').classList.remove('hidden');
+    setTimeout(()=>{document.querySelectorAll('#chargesDetail .bar-fill').forEach(el=>{el.style.width=el.dataset.w;});},100);
+    document.querySelectorAll('.results-appear').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation='';});
+  }
+
+  function calculateAug() {
+    const brutActuel = parseFloat(document.getElementById('augBrutActuel').value) || 0;
+    const valeur = parseFloat(document.getElementById('augValeur').value) || 0;
+    const type = document.getElementById('augType').value;
+    const statut = document.getElementById('augStatut').value;
+    if(brutActuel <= 0) { alert('Valeur invalide.'); return; }
+
+    const augBrut = type === 'montant' ? valeur : brutActuel * valeur / 100;
+    const brutNouveau = brutActuel + augBrut;
+    const netActuel = calcNet(brutActuel, statut);
+    const netNouveau = calcNet(brutNouveau, statut);
+    const gainNet = netNouveau - netActuel;
+    const coutEmpSupp = augBrut * (1 + (TAUX_PATRONAL[statut] || 0.42));
+
+    document.getElementById('augActBrut').textContent = fmt(brutActuel);
+    document.getElementById('augNouBrut').textContent = fmt(brutNouveau);
+    document.getElementById('augActNet').textContent = fmt(netActuel);
+    document.getElementById('augNouNet').textContent = fmt(netNouveau);
+    document.getElementById('augGainMens').textContent = '+' + fmt(gainNet);
+    document.getElementById('augGainAnn').textContent = '+' + fmt(gainNet * 12);
+    document.getElementById('augRatio').textContent = fmtPct(gainNet / augBrut * 100) + ' du brut';
+    document.getElementById('augCoutEmp').textContent = fmt(coutEmpSupp) + '/mois';
+
+    const maxB = brutNouveau;
+    let barsHtml = '';
+    [{label:'Brut actuel',val:brutActuel,color:'#0f0e0c'},{label:'Net actuel',val:netActuel,color:'#4a6741'},{label:'Nouveau brut',val:brutNouveau,color:'#1a4a7a'},{label:'Nouveau net',val:netNouveau,color:'#c9a84c'}].forEach(b=>{
+      const w = (b.val/maxB*100).toFixed(1);
+      barsHtml += `<div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.7rem;">
+        <div style="width:120px;font-size:0.78rem;color:#6b6456;white-space:nowrap">${b.label}</div>
+        <div style="flex:1;height:28px;background:var(--border);border-radius:2px;overflow:hidden">
+          <div style="height:100%;width:0%;background:${b.color};transition:width 0.9s cubic-bezier(0.4,0,0.2,1);display:flex;align-items:center;padding-left:0.6rem" data-w="${w}%">
+            <span style="font-size:0.72rem;color:white;font-weight:500;white-space:nowrap">${fmt(b.val)}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+    document.getElementById('augBars').innerHTML = barsHtml;
+
+    document.getElementById('augPlaceholder').classList.add('hidden');
+    document.getElementById('augResults').classList.remove('hidden');
+    setTimeout(()=>{document.querySelectorAll('#augBars [data-w]').forEach(el=>{el.style.width=el.dataset.w;});},100);
+    document.querySelectorAll('.results-appear').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation='';});
+  }
+
+  function calculateEmployeur() {
+    const brut = parseFloat(document.getElementById('empBrut').value) || 0;
+    const statut = document.getElementById('empStatut').value;
+    const tickets = parseFloat(document.getElementById('empTickets').value) || 0;
+    const mutuellePatr = parseFloat(document.getElementById('empMutuelle').value) || 0;
+    if(brut <= 0) { alert('Valeur invalide.'); return; }
+
+    const tauxPatronal = TAUX_PATRONAL[statut] || 0.42;
+    const chargesPatr = brut * tauxPatronal;
+    const coutTotal = brut + chargesPatr + tickets + mutuellePatr;
+    const net = calcNet(brut, statut);
+
+    document.getElementById('empCoutTotal').textContent = fmt(coutTotal);
+    document.getElementById('empCoutAnnuel').textContent = `soit ${fmt(coutTotal * 12)} / an`;
+    document.getElementById('empBrutAff').textContent = fmt(brut);
+    document.getElementById('empChargesAff').textContent = fmt(chargesPatr);
+    document.getElementById('empNetAff').textContent = fmt(net);
+    document.getElementById('empRatioAff').textContent = fmtPct(net / coutTotal * 100);
+
+    const items = [
+      {label:'Salaire brut', val:brut, color:'#0f0e0c'},
+      {label:'Charges patronales (~' + Math.round(tauxPatronal*100) + '%)', val:chargesPatr, color:'#b5451b'},
+      {label:'Tickets restaurant (part patronale)', val:tickets, color:'#c9a84c'},
+      {label:'Mutuelle (part patronale)', val:mutuellePatr, color:'#4a6741'},
+    ].filter(i=>i.val>0);
+
+    const maxV = Math.max(...items.map(i=>i.val));
+    let html = '';
+    items.forEach(item => {
+      const w = (item.val/maxV*100).toFixed(1);
+      html += `<div class="charge-row">
+        <div class="charge-header"><span class="charge-name">${item.label}</span><span class="charge-val">${fmt(item.val)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%;background:${item.color}" data-w="${w}%"></div></div>
+      </div>`;
+    });
+    document.getElementById('empBarsDetail').innerHTML = html;
+
+    document.getElementById('empPlaceholder').classList.add('hidden');
+    document.getElementById('empResults').classList.remove('hidden');
+    setTimeout(()=>{document.querySelectorAll('#empBarsDetail .bar-fill').forEach(el=>{el.style.width=el.dataset.w;});},100);
+    document.querySelectorAll('.results-appear').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation='';});
+  }
+
+  function toggleAugType() {
+    const type = document.getElementById('augType').value;
+    document.getElementById('augLabel').textContent = type==='montant' ? 'Montant de l\'augmentation brute' : 'Pourcentage d\'augmentation';
+    document.getElementById('augUnit').textContent = type==='montant' ? '€' : '%';
+    document.getElementById('augValeur').value = type==='montant' ? 200 : 5;
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
